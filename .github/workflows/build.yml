@@ -60,7 +60,7 @@ jobs:
 
       - name: Create Failure Issue
         if: failure()
-        run: gh issue create --title "Staging deployment failed" --body "Staging deployment failed."
+        run: gh issue create --repo "$GITHUB_REPOSITORY" --title "Staging deployment failed" --body "Staging deployment failed."
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -88,7 +88,7 @@ jobs:
 
       - name: Create Failure Issue
         if: failure()
-        run: gh issue create --title "Production deployment failed" --body "Production deployment failed."
+        run: gh issue create --repo "$GITHUB_REPOSITORY" --title "Production deployment failed" --body "Production deployment failed."
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
