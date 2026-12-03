@@ -1,5 +1,5 @@
 
-name: Build and push
+name: Build and Push Docker Image
 
 on:
   push:
@@ -11,18 +11,34 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: checkout
+      - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: login
+      - name: Login to Docker Hub
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: build and push image
+      - name: Build and Push Image
         uses: docker/build-push-action@v6
         with:
           context: .
           push: true
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/cicd-project:${{ github.ref_name }}
+
+  deploy-staging:
+    needs: build
+    runs-on: self-hosted
+
+    steps:
+      - name: Deploy to Staging
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          docker pull renuaayushm/cicd-project:$VERSION
+          docker rm -f webapp-staging || true
+          docker run -d --name webapp-staging -p 8081:3000 -e APP_VERSION=$VERSION renuaayushm/cicd-project:$VERSION
+
+      - name: Health Check
+        run: curl -f http://localhost:8081/health
