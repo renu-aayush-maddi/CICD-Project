@@ -32,6 +32,10 @@ jobs:
     needs: build
     runs-on: self-hosted
 
+    concurrency:
+      group: deploy-staging
+      cancel-in-progress: false
+
     steps:
       - name: Deploy to Staging
         env:
@@ -49,6 +53,10 @@ jobs:
     needs: deploy-staging
     runs-on: self-hosted
     environment: production
+
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
 
     steps:
       - name: Deploy to Production
