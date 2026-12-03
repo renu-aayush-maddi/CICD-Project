@@ -25,6 +25,7 @@ jobs:
         with:
           context: .
           push: true
+          platforms: linux/arm64
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/cicd-project:${{ github.ref_name }}
 
   deploy-staging:
