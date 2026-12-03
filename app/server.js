@@ -5,7 +5,7 @@ const server = http.createServer((req, res) => {
       res.writeHead(500);
       return res.end("Application Unhealthy");
   }
-  res.end(`Welcome to version: ${process.env.APP_VERSION || "v1"} - New features added!`);
+  res.end(`Welcome to version: ${process.env.APP_VERSION || "v1"} - New features added!!`);
 });
 
 server.listen(3000, "0.0.0.0",() => {
