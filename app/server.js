@@ -2,10 +2,9 @@ const http = require("http");
 
 const server = http.createServer((req, res) => {
   if (req.url === "/health") {
-      res.writeHead(500);
-      return res.end("Application Unhealthy");
+    return res.end("OK");
   }
-  res.end(`Welcome to version: ${process.env.APP_VERSION || "v1"} - New features added!!`);
+  res.end(`Welcome to version: ${process.env.APP_VERSION || "v1"} - New features added!`);
 });
 
 server.listen(3000, "0.0.0.0",() => {
