@@ -43,3 +43,22 @@ jobs:
 
       - name: Health Check
         run: curl -f http://localhost:8081/health
+
+
+  deploy-production:
+    needs: deploy-staging
+    runs-on: self-hosted
+    environment: production
+
+    steps:
+      - name: Deploy to Production
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          docker pull renuaayushm/cicd-project:$VERSION
+          docker rm -f webapp-production || true
+          docker run -d --name webapp-production -p 8080:3000 -e APP_VERSION=$VERSION renuaayushm/cicd-project:$VERSION
+
+      - name: Health Check
+        run: curl -f http://localhost:8080/health
+
