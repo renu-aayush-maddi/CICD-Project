@@ -1,5 +1,27 @@
 # CICD-Project
 
+# Task 
+
+Title - GitHub Actions: Releases and Rollback
+
+A team ships a web application as a container. When a release goes wrong, they must be back on the previous version within minutes.
+
+Creating a version tag (for example v1) on a commit and pushing it to the GitHub repository should create a release with release notes, build the image for that version, deploy it to staging automatically, and deploy it to production after a person approves.
+Building runs on GitHub-hosted machines. Deploying runs on your self-hosted runner. Staging and production run side by side on the same machine, on different ports, by pulling the image.
+Someone must be able to put any earlier version back in any environment by running a workflow by hand.
+Two deployments to the same environment must never run at the same time.
+A deployment only counts as successful if the application responds. A failed deployment must leave a visible record, not only a red run.
+Show it working: release v1 and v2, release a v3 with a bug, then recover to v2.
+
+Note: The self-hosted runner is your one server, for example an EC2 instance, with a GitHub self-hosted runner installed on it. Only the deploy runs there.
+
+Ground rules:
+Focus on the pipeline. The application can be tiny.
+Use only one server and free resources.
+Keep all code in Git, with no secrets in code or logs.
+Use a public repository.
+Add a short README with a flow diagram.
+
 A minimal Node.js web app used to demonstrate a Docker + GitHub Actions CI/CD pipeline, with automated staging → production promotion and a manual rollback workflow.
 
 ## Project structure
