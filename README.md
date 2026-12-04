@@ -4,10 +4,10 @@ A minimal Node.js web app used to demonstrate a Docker + GitHub Actions CI/CD pi
 
 ## Project structure
 
-- [app/server.js](app/server.js) — tiny HTTP server exposing `/` and `/health`, reporting its version via the `APP_VERSION` env var.
-- [Dockerfile](Dockerfile) — packages the app into a `node:22-alpine` image.
-- [.github/workflows/build.yml](.github/workflows/build.yml) — builds/pushes the image on a version tag, then deploys to staging and production.
-- [.github/workflows/rollback.yml](.github/workflows/rollback.yml) — manually re-deploys a chosen image version to a chosen environment.
+- [app/server.js](app/server.js) - tiny HTTP server exposing `/` and `/health`, reporting its version via the `APP_VERSION` env var.
+- [Dockerfile](Dockerfile) - packages the app into a `node:22-alpine` image.
+- [.github/workflows/build.yml](.github/workflows/build.yml) - builds/pushes the image on a version tag, then deploys to staging and production.
+- [.github/workflows/rollback.yml](.github/workflows/rollback.yml) - manually re-deploys a chosen image version to a chosen environment.
 
 ## Pipeline flow
 
